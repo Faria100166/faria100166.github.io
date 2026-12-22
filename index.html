@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Faris Hassan — Graphic Designer</title>
+<meta name="description" content="Visual systems for culture, sport and cities.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faria100166.github.io/">
+<meta property="og:title" content="Faris Hassan — Graphic Designer">
+<meta property="og:description" content="Visual systems for culture, sport and cities.">
+<meta property="og:image" content="https://faria100166.github.io/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One dark screening room: blue-black, warm ivory, tungsten amber. Single theme on purpose. */
+:root{color-scheme:dark;--void:#08090d;--stage:#11131a;--line:#2a2d38;--ivory:#f1e9db;--dim:#a8a297;--amber:#eaa94b;
+--display:"Big Shoulders Display","Oswald",Impact,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--gut:clamp(16px,4.5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--void);color:var(--ivory);font:400 16px/1.65 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.92;text-transform:uppercase;text-wrap:balance}
+a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--gut)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.09;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.curtain{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+.curtain{position:fixed;left:0;right:0;height:50%;background:#000;z-index:60;pointer-events:none;animation:open 1.5s .25s cubic-bezier(.76,0,.18,1) forwards}
+.curtain.t{top:0;transform-origin:top}.curtain.b{bottom:0;transform-origin:bottom}
+@keyframes open{to{transform:scaleY(0);visibility:hidden}}
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;background:linear-gradient(#08090dcc,#08090d00)}
+header.solid{background:#08090df2;border-color:var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 24px;padding-block:14px}
+#progress{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--amber);transform-origin:left;transform:scaleX(0);z-index:45}
+#motion{background:#08090d99;border:1px solid var(--line);padding:0 10px;font-size:12px;min-width:56px}
+body.still .scene .amb,body.still .screen img.on,body.still .sel{animation-play-state:paused}
+main{overflow-x:clip}
+.mark{font:800 20px var(--display);text-transform:uppercase;letter-spacing:.14em;text-decoration:none}
+nav{display:flex;gap:clamp(14px,3vw,34px);font-size:14px;font-weight:500}
+nav a{text-decoration:none}nav a:hover{color:var(--amber)}
+</style>
+<div id="progress"></div>
+<div class="curtain t"></div><div class="curtain b"></div>
+<header><div class="wrap">
+<a class="mark" href="#top">Faris Hassan</a>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button type="button" id="motion" aria-label="Pause motion">Pause</button></nav>
+</div></header>
+
+<style>
+.screen{position:relative;height:clamp(380px,62vh,660px);overflow:hidden;background:#000}
+.frame{position:absolute;inset:0;will-change:translate}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;visibility:hidden;transform:scale(1.04)}
+.screen img.prev{visibility:visible;z-index:0}
+.screen img.on{visibility:visible;z-index:1;animation:wipe 1s cubic-bezier(.77,0,.18,1) both,push 5.5s cubic-bezier(.15,.6,.3,1) both}
+@keyframes wipe{from{clip-path:polygon(130% 0,130% 0,130% 100%,100% 100%)}to{clip-path:polygon(-30% 0,130% 0,130% 100%,-60% 100%)}}
+@keyframes push{from{transform:scale(1.32)}to{transform:scale(1.04)}}
+.screen::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#08090d66,#08090d00 25%,#08090d00 55%,var(--void) 99%),radial-gradient(130% 100% at 50% 40%,transparent 55%,#08090dbb)}
+.title{position:relative;margin-top:clamp(-110px,-8vw,-44px);z-index:3}
+h1{font-size:clamp(70px,15.2vw,216px);font-weight:900;letter-spacing:.005em}
+.word{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.04em;margin-right:.2em}
+.word i{display:inline-block;font-style:normal;animation:up 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.8s + var(--i)*70ms)}
+@keyframes up{from{transform:translateY(110%) rotate(12deg)}}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:18px}
+.lede{max-width:44ch;font-size:clamp(17px,1.5vw,20px);color:var(--dim)}
+.lede b{display:block;color:var(--amber);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border:1px solid #f1e9db66;background:none;padding:13px 26px;font-size:15px;font-weight:600;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.btn.fill{background:var(--amber);border-color:var(--amber);color:#160f03}
+.btn:hover{background:var(--ivory);border-color:var(--ivory);color:var(--void)}
+.reelbar{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:13px;color:var(--dim)}
+.ticks{display:flex;gap:6px}
+.ticks button{width:38px;height:22px;background:none;border:0;position:relative}
+.ticks button::after{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
+.ticks button[aria-current="true"]::after{background:var(--amber)}
+#caption{margin-left:auto;text-align:right}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;padding-block:32px;border-block:1px solid var(--line)}
+.facts b{display:block;font:800 clamp(44px,5vw,72px)/1 var(--display);color:var(--amber);font-variant-numeric:tabular-nums}
+.facts span{display:block;font-size:14px;color:var(--dim);line-height:1.45;margin-top:6px}
+@media (max-width:700px){.screen{height:auto;aspect-ratio:4/5;margin-top:var(--head,80px)}.screen img{object-position:center}.title{margin-top:-28px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}#caption{font-size:12px}.ticks button{width:24px}}
+</style>
+<main id="top">
+<div class="screen" id="screen"></div>
+<section class="wrap title">
+<h1 aria-label="Faris Hassan"><span class="word" aria-hidden="true"><i style="--i:0">F</i><i style="--i:1">a</i><i style="--i:2">r</i><i style="--i:3">i</i><i style="--i:4">s</i></span> <span class="word" aria-hidden="true"><i style="--i:5">H</i><i style="--i:6">a</i><i style="--i:7">s</i><i style="--i:8">s</i><i style="--i:9">a</i><i style="--i:10">n</i></span></h1>
+<div class="under">
+<p class="lede"><b>Graphic designer, Riyadh</b>National campaigns, social content and packaging, handed over ready for print.</p>
+<div class="cta"><a class="btn fill" href="#work">Watch the work</a><a class="btn" href="#contact">Get in touch</a><a class="btn" href="Faris-Hassan-CV.pdf" download>Download CV</a></div>
+</div>
+<div class="reelbar"><div class="ticks" id="ticks"></div><span id="caption" aria-live="off"></span></div>
+</section>
+
+<style>
+.track{display:flex;width:max-content;will-change:transform;touch-action:pan-y}
+.tile{flex:none;border:0;padding:0;background:var(--stage);margin-right:14px;cursor:zoom-in;overflow:hidden;line-height:0}
+.tile img{height:var(--h);width:auto;max-width:none;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s}
+.tile:hover img{transform:scale(1.09);filter:brightness(1.12)}
+.wallbox{overflow:hidden;padding-block:clamp(36px,6vw,90px)}
+.wall{transform:rotate(-5deg);margin-inline:-6vw;--h:clamp(140px,21vw,280px)}
+.wall .lane+.lane{margin-top:14px}
+.type{overflow:hidden;border-block:1px solid var(--line);padding-block:10px;background:var(--amber);color:#140e03;transform:rotate(2deg) scale(1.02)}
+.type span{font:900 clamp(40px,7vw,96px)/1.05 var(--display);text-transform:uppercase;white-space:nowrap;padding-right:.5em}
+.type span::after{content:"✦";font-size:.5em;vertical-align:middle;margin-left:1em}
+@media (max-width:700px){.tile{margin-right:8px}.wall .lane+.lane{margin-top:8px}}
+</style>
+<div class="wallbox" aria-label="All artwork"><div class="wall" id="wall"></div></div>
+<div class="type" aria-hidden="true"><div class="lane"><div class="track" data-speed="90" data-dir="1" id="type"></div></div></div>
+<section class="wrap">
+<div class="facts">
+<div><b data-to="5" data-suf="+">5+</b><span>years designing in Saudi Arabia</span></div>
+<div><b data-to="3">3</b><span>national projects: Riyadh Metro, Esports World Cup, HAWI</span></div>
+<div><b data-to="5">5</b><span>months leading the Riyadh Metro design team</span></div>
+<div><b data-to="2.5" data-suf="+">2.5+</b><span>years in packaging and print production</span></div>
+</div>
+</section>
+<style>
+#work{padding-top:clamp(64px,9vw,120px)}
+h2{font-size:clamp(52px,8vw,112px)}
+.bar{position:sticky;top:var(--head,57px);z-index:12;background:#08090df2;margin-top:12px;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:28px;overflow-x:auto}
+.bar button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:14px 0 12px;font-size:14px;font-weight:500;color:var(--dim)}
+.bar button[aria-pressed="true"]{color:var(--ivory);border-color:var(--amber)}
+.scene{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(56px,7vw,96px)}
+.scene[hidden]{display:none}
+.scene .amb{position:absolute;inset:-12%;width:124%;height:124%;max-width:none;object-fit:cover;filter:blur(46px) brightness(.4) saturate(1.5);z-index:-2;animation:breathe 11s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1) translateX(-3%)}to{transform:scale(1.18) translateX(3%)}}
+.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--void),#08090d55 22%,#08090d55 78%,var(--void));z-index:-1}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:34px}
+.copy h3{font-size:clamp(52px,8.4vw,128px);will-change:translate}
+.copy .log{color:#e1dacd;margin-top:14px;font-size:18px;max-width:48ch}
+.copy .meta{font-size:14px;color:var(--dim);margin-top:6px}
+.go{display:inline-block;text-decoration:none;padding:12px 24px;border:1px solid var(--amber);font-weight:600;font-size:15px;transition:background .25s,color .25s}
+.go:hover{background:var(--amber);color:#160f03}
+.film{--h:clamp(230px,30vw,420px);background:#000;transform:rotate(-1.6deg) scale(1.03);box-shadow:0 40px 80px #000a;overflow:hidden}
+.scene:nth-of-type(even) .film{transform:rotate(1.6deg) scale(1.03)}
+.film .track{padding-block:26px;background:repeating-linear-gradient(90deg,transparent 0 9px,#f1e9db99 9px 21px,transparent 21px 30px) top 8px left/30px 10px repeat-x,repeating-linear-gradient(90deg,transparent 0 9px,#f1e9db99 9px 21px,transparent 21px 30px) bottom 8px left/30px 10px repeat-x}
+.film .tile{margin-right:10px}
+.lane{cursor:grab}.lane:active{cursor:grabbing}
+</style>
+<section id="work">
+<div class="wrap"><h2>The work</h2></div>
+<div class="bar" role="group" aria-label="Filter projects"><div class="wrap"></div></div>
+<div id="scenes"></div>
+</section>
+
+<style>
+.sec{padding-top:clamp(72px,10vw,140px)}
+.logline{font:600 clamp(30px,4.4vw,60px)/1.12 var(--display);max-width:30ch;margin:0 auto;text-align:center;text-wrap:balance}
+.logline em{font-style:normal;color:var(--amber)}
+.credits{max-width:900px;margin:48px auto 0}
+.credits h2{text-align:center;margin-bottom:36px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6px 40px;padding-block:18px;border-top:1px solid var(--line)}
+.cr>dt{text-align:right;color:var(--amber);font-weight:500;font-size:15px}
+.cr strong{display:block;font:600 24px/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.cr p,.cr li{color:var(--dim)}.cr ul{margin:8px 0 0 18px}
+@media (max-width:700px){.cr{grid-template-columns:minmax(0,1fr)}.cr>dt{text-align:left}}
+</style>
+<section class="wrap sec" id="about">
+<p class="logline">Five years making campaigns that <em>fill the city</em>, and files that hold up on the press.</p>
+</section>
+<section class="wrap sec" id="experience"><div class="credits">
+<h2>Credits</h2>
+<dl>
+<div class="cr"><dt>Sep 2023 – Present</dt><dd><strong>Graphic Designer</strong><p>Why Advertising Agency / Arab for Advertising Agency</p><ul><li>Campaign visuals for Saudi brands and national initiatives, including Riyadh Metro, the Esports World Cup and HAWI (Quality of Life Program)</li><li>Led creative execution and the design team on major launch campaigns</li><li>Social content, branding and marketing materials</li></ul></dd></div>
+<div class="cr"><dt>Sep 2020 – Apr 2023</dt><dd><strong>Graphic Designer</strong><p>Jeraisy Printing Packing (JPP)</p><ul><li>Packaging design and print production</li><li>Artwork for CTP, Heidelberg packaging systems, die-cut and digital printing</li></ul></dd></div>
+<div class="cr"><dt>Design</dt><dd><p>Brand identity, social media, advertising campaigns, motion graphics and animation, design team leadership</p></dd></div>
+<div class="cr"><dt>Print and pre-press</dt><dd><p>Packaging design, CTP, Heidelberg packaging systems, die-cut, digital printing</p></dd></div>
+<div class="cr"><dt>Tools</dt><dd><p>Adobe Photoshop, Illustrator, InDesign</p></dd></div>
+<div class="cr"><dt>Education</dt><dd><p>BA in Graphic Design, Arts, Sciences and Technology University in Lebanon (AUL), 2019</p><p>Diploma in System and Networks, UNRWA Siblin Training Center, 2016</p></dd></div>
+<div class="cr"><dt>Certifications</dt><dd><p>Cisco CCNA Routing and Switching: Routing and Switching Essentials; Connecting Networks</p></dd></div>
+<div class="cr"><dt>Languages</dt><dd><p>Arabic (native), English (intermediate)</p></dd></div>
+</dl></div></section>
+
+<style>
+#contact{margin-top:clamp(72px,10vw,140px);padding-block:clamp(56px,8vw,104px);background:radial-gradient(70% 50% at 50% 0%,#eaa94b33,transparent 70%),var(--stage);border-top:1px solid var(--line)}
+.app{background:#1b1e27;border:1px solid var(--line);box-shadow:0 50px 100px #000b}
+.tab{display:flex;align-items:center;gap:14px;padding:10px 14px;font-size:13px;color:var(--dim);min-width:0}
+.tab i{width:10px;height:10px;border-radius:50%;background:#4a4e5c;flex:none}.tab i+i{margin-left:-8px}
+.tab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.board{position:relative;overflow:hidden;background:var(--ivory);color:#0b0c11;text-align:center;padding:clamp(52px,7vw,88px) 16px clamp(30px,4vw,48px)}
+.board::before,.board::after{content:"";position:absolute;left:0;top:0;background:#d8cfbd}
+.board::before{right:0;height:16px;background-image:repeating-linear-gradient(90deg,#0b0c11aa 0 1px,transparent 1px 10px);background-size:auto 7px;background-repeat:repeat-x;background-position:bottom}
+.board::after{bottom:0;width:16px;background-image:repeating-linear-gradient(#0b0c11aa 0 1px,transparent 1px 10px);background-size:7px auto;background-repeat:repeat-y;background-position:right}
+#contact h2{font-size:clamp(50px,9vw,132px);font-weight:900;max-width:none}
+#contact h2 .l{display:block}
+.grow{display:inline-block;margin-top:.22em;transform:scale(var(--s,1));transition:transform .55s cubic-bezier(.2,1.6,.4,1);position:relative;z-index:2}
+.sel{display:inline-block;position:relative;padding:.04em .12em 0;border:2px solid #2f6bff;font-size:1.32em;line-height:.95;animation:drag 3.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes drag{0%,15%,100%{transform:scale(1)}50%,65%{transform:scale(1.13) rotate(-2deg)}}
+.sel b{position:absolute;width:11px;height:11px;background:#fff;border:2px solid #2f6bff}
+.sel b:nth-of-type(1){left:-7px;top:-7px}.sel b:nth-of-type(2){left:calc(50% - 5px);top:-7px}.sel b:nth-of-type(3){right:-7px;top:-7px}.sel b:nth-of-type(4){left:-7px;top:calc(50% - 5px)}
+.sel b:nth-of-type(5){right:-7px;top:calc(50% - 5px)}.sel b:nth-of-type(6){left:-7px;bottom:-7px}.sel b:nth-of-type(7){left:calc(50% - 5px);bottom:-7px}.sel b:nth-of-type(8){right:-7px;bottom:-7px}
+.sel svg{position:absolute;right:-22px;bottom:-32px;width:34px;height:38px;filter:drop-shadow(0 3px 3px #0006)}
+.after{position:relative;z-index:3;margin-top:clamp(44px,6vw,72px);display:flex;flex-direction:column;align-items:center;gap:16px}
+.bubble{background:#0b0c11;color:var(--ivory);padding:10px 18px;border-radius:18px 18px 18px 2px;font-weight:500;font-size:15px;max-width:100%}
+.bubble.pop{animation:boing .45s cubic-bezier(.2,1.7,.4,1)}
+@keyframes boing{from{transform:scale(.7)}}
+#bigger{background:var(--amber);color:#160f03;border:0;padding:14px 30px;font-weight:600;font-size:16px;box-shadow:4px 4px 0 #0b0c11}
+#bigger:active{transform:translate(4px,4px);box-shadow:none}
+.fine{font-size:14px;color:#4c4a45}
+.board.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px) rotate(-.4deg)}75%{transform:translateX(7px) rotate(.4deg)}}
+.export{margin:56px 0 18px;font:800 clamp(30px,3.6vw,44px) var(--display);text-transform:uppercase}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.chip{background:var(--ivory);color:#0b0c11;padding:10px 10px 16px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,1.6,.4,1);box-shadow:0 24px 44px #0009}
+.chip:hover{transform:translateY(-12px) rotate(-2.5deg)}
+.chip .ink{height:118px;background:var(--c);color:#fff;display:flex;align-items:flex-end;padding:10px 12px;font:800 30px/1 var(--display);text-transform:uppercase;text-shadow:0 1px 8px #0006}
+.chip .name{font-weight:600;font-size:14px;margin-top:12px}
+.chip .val{font-size:14px;color:#4c4a45;overflow-wrap:anywhere;min-height:3.4em;margin-top:2px}
+.acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.acts>*{border:1px solid #0b0c11;background:none;color:#0b0c11;padding:5px 14px;font-size:13px;font-weight:500;text-decoration:none;text-align:center;min-width:72px}
+.acts>*:hover{background:#0b0c11;color:var(--ivory)}
+.chip :focus-visible{outline-color:#0b0c11}
+@media (max-width:900px){.chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:520px){.chips{grid-template-columns:minmax(0,1fr)}.chip .val{min-height:0;margin-bottom:12px}}
+footer{font-size:13px;color:var(--dim);padding-block:24px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section id="contact"><div class="wrap">
+<div class="app">
+<div class="tab"><i></i><i></i><i></i><span>hire_faris_FINAL_v7_really_FINAL.ai</span></div>
+<div class="board" id="board">
+<h2><span class="l">Yes, I can make</span><span class="l">the logo</span><span class="grow" id="grow"><span class="sel">bigger.<b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2l17 15h-9l-4 9z" fill="#0b0c11" stroke="#fff" stroke-width="1.6"/></svg></span></span></h2>
+<div class="after">
+<p class="bubble" id="bubble" aria-live="polite">Client: “Looks great. Just one small thing…”</p>
+<button type="button" id="bigger">Make the logo bigger</button>
+<p class="fine">Kerning included. Comic Sans costs extra.</p>
+</div></div></div>
+<p class="export">Export me as</p>
+<div class="chips">
+<div class="chip" style="--c:#d98b1f"><div class="ink">Email</div><p class="name">Brief-me Amber</p><p class="val">faris.hassan@outlook.com</p><div class="acts"><a href="mailto:faris.hassan@outlook.com">Write</a><button type="button" data-copy="faris.hassan@outlook.com">Copy</button></div></div>
+<div class="chip" style="--c:#c9362c"><div class="ink">Call</div><p class="name">Deadline Red</p><p class="val">+966 57 080 9652</p><div class="acts"><a href="tel:+966570809652">Call</a><button type="button" data-copy="+966570809652">Copy</button></div></div>
+<div class="chip" style="--c:#14875a"><div class="ink">WhatsApp</div><p class="name">Approved Green</p><p class="val">Fastest way to reach me</p><div class="acts"><a href="https://wa.me/966570809652" target="_blank" rel="noopener">Say hi</a></div></div>
+<div class="chip" style="--c:#2456c9"><div class="ink">LinkedIn</div><p class="name">Final-final Blue</p><p class="val">Faris N. Hassan</p><div class="acts"><a href="https://www.linkedin.com/in/faris-n-hassan%F0%9F%87%B1%F0%9F%87%A7%F0%9F%87%B8%F0%9F%87%A6-b03784181" target="_blank" rel="noopener">Connect</a></div></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Faris Hassan. No layers were flattened in the making of this site.</span><a href="#top">Back to top</a></div></footer>
+
+<style>
+dialog{border:0;padding:0;background:var(--void);color:var(--ivory);width:100vw;height:100%;max-width:100vw;max-height:100%}
+#project{overflow-y:auto;overflow-x:hidden}
+#project .top{position:sticky;top:0;background:#08090df2;border-bottom:1px solid var(--line);z-index:3}
+#project .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.plain{background:none;border:1px solid var(--line);padding:6px 18px;font-size:14px;font-weight:500}
+.phead{position:relative;overflow:hidden;isolation:isolate}
+.phead .amb{position:absolute;inset:-12%;width:124%;height:124%;max-width:none;object-fit:cover;filter:blur(46px) brightness(.4) saturate(1.35);z-index:-2}
+.phead::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--void));z-index:-1}
+.phead .wrap{padding-block:80px 40px}
+.phead h2{font-size:clamp(56px,9vw,132px)}
+.phead p{max-width:60ch;font-size:18px;color:#d5cec1;margin-top:18px}
+.info{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:32px}
+.info dt{font-size:13px;color:var(--amber)}.info dd{font-weight:600}
+.group h3{font-size:30px;margin:48px 0 18px}
+.shots{display:grid;gap:16px;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:start}
+.shots button{border:0;padding:0;background:var(--stage);cursor:zoom-in;min-width:0;overflow:hidden}
+.shots img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.shots button:hover img{transform:scale(1.04)}
+.shots .span{grid-column:1/-1}
+.shots button{animation:pop .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.15s + var(--k)*80ms)}
+@keyframes pop{from{opacity:0;transform:translateY(70px) scale(.9)}}
+#project[open]{animation:rise-in .7s cubic-bezier(.77,0,.18,1)}
+@keyframes rise-in{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media (max-width:760px){.shots{grid-template-columns:repeat(var(--m),minmax(0,1fr));gap:10px}}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:64px}
+.next a{font:600 28px var(--display);text-transform:uppercase;text-decoration:none}.next a:hover{color:var(--amber)}
+#light{background:#000}
+#light[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px}
+#light img{width:100%;height:100%;object-fit:contain;min-height:0}
+#light .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+#light button{background:none;border:1px solid #ffffff55;padding:6px 20px}
+</style>
+<dialog id="project" aria-labelledby="ptitle"></dialog>
+<dialog id="light" aria-label="Artwork viewer">
+<div class="row"><span id="count"></span><button type="button" data-light="close">Close</button></div>
+<img id="big" alt="">
+<div class="row"><button type="button" data-light="-1">Previous</button><button type="button" data-light="1">Next</button></div>
+</dialog>
+
+<script>
+const range=(k,a,b)=>Array.from({length:b-a+1},(_,i)=>`${k}-${String(a+i).padStart(2,'0')}`);
+const P=[
+{id:'riyadh-metro',title:'Riyadh Metro launch',when:'5-month campaign',what:'Social media, motion',role:'Design team lead',tags:['campaign','social'],cover:['metro-02','metro-01','metro-04'],amb:'metro-01',
+ log:'Leading the design team as the capital got its metro.',
+ text:'I led the design team on the launch campaign, creating social visuals and brand content that promoted the metro and bus network across the capital, along with motion graphics and animation.',
+ groups:[['Campaign posts',range('metro',1,4),4]]},
+{id:'esports-world-cup-2026',title:'Esports World Cup 2026',when:'2026',what:'Out-of-home, billboards, social',role:'Campaign design and templates',tags:['campaign','social','outdoor'],wide:1,cover:['ewc26-05','ewc26-07'],amb:'ewc26-04',
+ log:'One campaign system, from Riyadh streets to Paris walls.',
+ text:'Campaign assets and template systems covering several esports titles and the festival, with versions for Riyadh and Paris.',
+ groups:[['Out-of-home',[...range('ewc26',1,4),'ewc26-06','ewc26-07'],2],['In the city',['ewc26-05','ewc26-08'],2],['Billboards',[...range('ewc26',9,11),'ewc26-12'],3],['Festival social media',range('ewc26',13,16),4]]},
+{id:'esports-nations-cup-2026',title:'Esports Nations Cup 2026',when:'2026',what:'Social media, out-of-home',role:'Campaign design and templates',tags:['campaign','social','outdoor'],wide:1,cover:['enc26-03','enc26-06'],amb:'enc26-02',
+ log:'National colours, flags and jerseys in one layout language.',
+ text:'A campaign system for national teams: one layout language, adapted to each country’s colours, flag and jersey.',
+ groups:[['Social media',range('enc26',1,4),2],['Out-of-home',range('enc26',5,8),2],['On site',['enc26-09','enc26-11'],2]]},
+{id:'esports-world-cup-2025',title:'Esports World Cup 2025',when:'2025',what:'Posters, social media',role:'Campaign design',tags:['campaign','social'],cover:['ewc25-03','ewc25-01','ewc25-02'],amb:'ewc25-01',
+ log:'Tournament posters with the pace of the games.',
+ text:'High-energy designs for esports audiences, covering tournaments such as MSC, Rainbow Six Siege X, PUBG and Counter-Strike 2, plus event announcements.',
+ groups:[['Tournament posters',range('ewc25',1,4),4],['Announcements',range('ewc25',5,6),3]]},
+{id:'wrc-rally-saudi-arabia',title:'WRC Rally Saudi Arabia',when:'2025',what:'Social media',role:'Social design',tags:['social'],cover:['wrc-01','wrc-03','wrc-02'],amb:'wrc-01',
+ log:'Dust, speed and the podium.',
+ text:'Social visuals for the World Rally Championship, built around rally culture, speed and motorsport intensity.',
+ groups:[['Winners and champions',range('wrc',1,3),3]]},
+{id:'blvd-world',title:'BLVD World and Riyadh Season',when:'2023',what:'Social media',role:'Social design',tags:['social'],cover:['blvd-02','blvd-03','blvd-04'],amb:'blvd-01',
+ log:'A trip around the world without leaving Riyadh.',
+ text:'Colourful social content for an entertainment destination that celebrates world cultures.',
+ groups:[['Destination posts',range('blvd',1,4),4]]},
+{id:'packaging',title:'Packaging design',when:'2020 – 2023',what:'Packaging, pre-press',role:'Packaging designer at JPP',tags:['packaging'],wide:1,cover:['pack-02','pack-03'],amb:'pack-02',
+ log:'From die-line to finished box.',
+ text:'Packaging and print production at Jeraisy Printing Packing, including die-cut layouts and CTP-ready artwork.',
+ groups:[['Food box',['pack-01','pack-02'],2],['BariQ face masks',['pack-03','pack-04'],2]]}
+];
+const SIZE={metro:[1080,1350],blvd:[1080,1080],ewc25:[1080,1350],wrc:[1080,1350]};
+const EXACT={'ewc25-04':[1080,1080],'pack-01':[1254,1218],'pack-02':[1500,992],'pack-03':[1500,686],'pack-04':[1500,685],'ewc26-05':[1500,837],'ewc26-12':[1500,815]};
+function size(n){if(EXACT[n])return EXACT[n];const[k,i]=n.split('-');if(SIZE[k])return SIZE[k];
+ if(k==='ewc26')return +i>8?[1200,1500]:[1500,844];return +i>8?[1500,1000]:[1500,844];}
+const img=(n,alt)=>{const[w,h]=size(n);return `<img src="img/${n}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy">`};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const count=p=>p.groups.reduce((a,g)=>a+g[1].length,0);
+
+/* opening reel: billboard scenes on wide screens, posters on phones */
+const phone=matchMedia('(max-width:700px)').matches;
+const reel=phone?[['metro-01','Riyadh Metro launch'],['ewc26-09','Esports World Cup 2026'],['wrc-03','WRC Rally Saudi Arabia'],['ewc25-02','Esports World Cup 2025']]
+:[['ewc26-05','Esports World Cup 2026, Riyadh'],['enc26-09','Esports Nations Cup 2026'],['ewc26-08','Esports World Cup 2026, Paris'],['enc26-11','Esports Nations Cup 2026']];
+$('#screen').innerHTML='<div class="frame">'+reel.map(([n,c],i)=>`<img src="img/${n}.webp" alt="${c}"${i?'':' class="on"'}>`).join('')+'</div>';
+$('#ticks').innerHTML=reel.map((r,i)=>`<button type="button" data-s="${i}" aria-label="Show scene ${i+1}"></button>`).join('');
+let scene=0,timer,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function cut(k){const old=scene;scene=(k+reel.length)%reel.length;
+ $$('#screen img').forEach((e,i)=>{e.classList.toggle('on',i===scene);e.classList.toggle('prev',i===old&&i!==scene)});
+ $$('#ticks button').forEach((e,i)=>e.setAttribute('aria-current',i===scene));
+ $('#caption').textContent=reel[scene][1];}
+function play(){clearInterval(timer);if(playing)timer=setInterval(()=>cut(scene+1),4200);$('#motion').textContent=playing?'Pause':'Play';$('#motion').setAttribute('aria-label',playing?'Pause motion':'Play motion');document.body.classList.toggle('still',!playing)}
+$('#ticks').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){cut(+b.dataset.s);play()}});
+$('#motion').addEventListener('click',()=>{playing=!playing;play()});
+cut(0);
+
+const all=p=>p.groups.flatMap(g=>g[1].map(n=>[n,`${p.title}, ${g[0].toLowerCase()}`]));
+const SETS=Object.fromEntries(P.map(p=>[p.id,all(p)]));
+const tile=(id,k,copy)=>{const[n,alt]=SETS[id][k],[w,h]=size(n);return `<button type="button" class="tile" data-set="${id}" data-i="${k}"${copy?' tabindex="-1" aria-hidden="true"':` aria-label="Enlarge: ${alt}"`}><img src="t/${n}.webp" width="${w}" height="${h}" alt="" draggable="false"></button>`};
+/* repeat a sequence until it is wider than the screen, then double it so the loop has no seam */
+function lane(list,h,speed,dir){
+ const wide=list.reduce((a,[id,k])=>{const[w,hh]=size(SETS[id][k][0]);return a+h*w/hh+12},0),times=Math.max(1,Math.ceil(Math.max(innerWidth,1500)*1.15/wide));
+ let html='';for(let c=0;c<times*2;c++)html+=list.map(([id,k])=>tile(id,k,c>0)).join('');
+ return `<div class="lane"><div class="track" data-speed="${speed}" data-dir="${dir}">${html}</div></div>`}
+
+$('#scenes').innerHTML=P.map((p,i)=>`<section class="scene" data-tags="${p.tags.join(' ')}" aria-label="${p.title}">
+<img class="amb" src="t/${p.amb}.webp" alt="">
+<div class="wrap head"><div class="copy"><h3>${p.title}</h3><p class="log">${p.log}</p><p class="meta">${p.what} · ${p.when} · ${count(p)} pieces</p></div><a class="go" href="#${p.id}">Open project</a></div>
+<div class="film">${lane(SETS[p.id].map((x,k)=>[p.id,k]),420,55+i%3*14,i%2?-1:1)}</div></section>`).join('');
+
+const every=[[],[],[]];let n=0;
+for(let k=0;k<16;k++)P.forEach(p=>{if(k<SETS[p.id].length)every[n++%3].push([p.id,k])});
+$('#wall').innerHTML=every.map((l,i)=>lane(l,280,[60,85,70][i],i%2?-1:1)).join('');
+$('#type').innerHTML=Array(2).fill(['Campaigns','Social media','Out-of-home','Packaging','Motion'].map(t=>`<span>${t}</span>`).join('')).join('');
+
+const F=[['all','All'],['campaign','Campaigns'],['social','Social media'],['outdoor','Out-of-home'],['packaging','Packaging']];
+$('.bar .wrap').innerHTML=F.map(([k,l],i)=>`<button type="button" data-f="${k}" aria-pressed="${!i}">${l}</button>`).join('');
+$('.bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+ $$('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $$('.scene').forEach(c=>c.hidden=f!=='all'&&!c.dataset.tags.split(' ').includes(f));measure();});
+const onScroll=()=>$('header').classList.toggle('solid',scrollY>40);
+const setHead=()=>document.documentElement.style.setProperty('--head',$('header').offsetHeight-1+'px');
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',setHead);setHead();onScroll();
+
+const dlg=$('#project'),light=$('#light');let set=[],at=0;
+function route(){
+ const i=P.findIndex(p=>p.id===location.hash.slice(1));
+ if(light.open)light.close();
+ if(i<0){if(dlg.open)dlg.close();return}
+ const p=P[i],prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];set=[];
+ const groups=p.groups.map(([name,list,n])=>`<div class="group"><h3>${name}</h3><div class="shots" style="--n:${n};--m:${size(list[0])[0]>size(list[0])[1]?1:2}">${list.map(x=>{
+  const k=set.push([x,`${p.title}, ${name.toLowerCase()}`])-1;
+  return `<button type="button" style="--k:${k%8}" data-k="${k}"${x==='ewc26-12'?' class="span"':''} aria-label="Enlarge artwork ${k+1}">${img(x,set[k][1])}</button>`}).join('')}</div></div>`).join('');
+ dlg.innerHTML=`<div class="top"><div class="wrap"><button type="button" class="plain" data-close>All work</button><span class="mark">Faris Hassan</span></div></div>
+<div class="phead"><img class="amb" src="img/${p.amb}.webp" alt=""><div class="wrap"><h2 id="ptitle">${p.title}</h2><p>${p.text}</p>
+<dl class="info"><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Deliverables</dt><dd>${p.what}</dd></div><div><dt>When</dt><dd>${p.when}</dd></div></dl></div></div>
+<div class="wrap">${groups}<div class="next"><a href="#${prev.id}">← ${prev.title}</a><a href="#${next.id}">${next.title} →</a></div></div>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+function leave(){dlg.close();try{history.replaceState(null,'','#work')}catch(e){location.hash='work'}}
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]'))return leave();const b=e.target.closest('[data-k]');if(b){show(+b.dataset.k);light.showModal()}});
+dlg.addEventListener('cancel',e=>{e.preventDefault();leave()});
+function show(k){at=(k+set.length)%set.length;$('#big').src=`img/${set[at][0]}.webp`;$('#big').alt=set[at][1];$('#count').textContent=`${at+1} of ${set.length}`}
+light.addEventListener('click',e=>{const b=e.target.closest('[data-light]');if(!b)return;b.dataset.light==='close'?light.close():show(at+ +b.dataset.light)});
+light.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select it'}
+ setTimeout(()=>b.textContent='Copy',1600)}));
+addEventListener('hashchange',route);
+
+/* motion engine: every track drifts on its own, speeds with scrolling, and can be dragged */
+let tracks=[],last=0,dragged=false;
+function measure(){tracks.forEach(t=>t.half=t.el.scrollWidth/2)}
+tracks=$$('.track').map(el=>({el,x:Math.random()*400,speed:+el.dataset.speed,dir:+el.dataset.dir,half:0,seen:true,boost:0}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const t=tracks.find(t=>t.el.parentNode===e.target);if(t)t.seen=e.isIntersecting}),{rootMargin:'200px'});
+tracks.forEach(t=>{io.observe(t.el.parentNode);let px=null,moved=0;
+ t.el.addEventListener('pointerdown',e=>{px=e.clientX;moved=0;dragged=false});
+ t.el.addEventListener('pointermove',e=>{if(px===null)return;const d=e.clientX-px;px=e.clientX;t.x-=d;moved+=Math.abs(d);if(moved>8)dragged=true});
+ ['pointerup','pointerleave','pointercancel'].forEach(k=>t.el.addEventListener(k,()=>px=null));
+ t.el.addEventListener('mouseenter',()=>t.hover=true);t.el.addEventListener('mouseleave',()=>t.hover=false);});
+let lastY=scrollY,kick=0;
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000||0);last=now;
+ kick=kick*.9+Math.abs(scrollY-lastY)*.1;lastY=scrollY;
+ for(const t of tracks){if(!t.seen||!t.half)continue;
+  if(playing)t.x+=t.dir*dt*(t.speed*(t.hover?.2:1)+kick*38);
+  t.el.style.transform=`translate3d(${-(((t.x%t.half)+t.half)%t.half)}px,0,0)`}
+ const bar=$('#progress');bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+ if(playing){
+  $('.frame').style.translate=`0 ${Math.min(scrollY,900)*.32}px`;
+  $$('.scene:not([hidden]) h3').forEach((h,i)=>{const r=h.parentNode.getBoundingClientRect().top/innerHeight;h.style.translate=`${Math.max(0,Math.min(1,r-.25))*(i%2?220:-220)}px 0`});
+ }
+ requestAnimationFrame(frame)}
+addEventListener('load',measure);addEventListener('resize',measure);measure();requestAnimationFrame(frame);
+
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;if(dragged){dragged=false;return}
+ set=SETS[t.dataset.set];show(+t.dataset.i);light.showModal()});
+
+/* numbers count up when they come into view */
+const nums=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nums.unobserve(e.target);if(!playing)return;
+ const el=e.target,to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now();
+ (function step(now){const k=Math.min(1,(now-t0)/1400),v=to*(1-Math.pow(1-k,3));el.textContent=(to%1?v.toFixed(1):Math.round(v))+suf;if(k<1)requestAnimationFrame(step)})(t0)}),{threshold:.6});
+$$('[data-to]').forEach(el=>nums.observe(el));
+play();route();
+
+/* the client wants it bigger */
+const NOTES=['Client: “Looks great. Just one small thing…”','Client: “Can you make it bigger?”','Client: “Bigger.”','Client: “A tiny bit more. Trust me.”','Client: “My cousin says it should be BIGGER.”','Client: “Perfect. Now can we try it smaller?”'];
+const SCALE=[1,1.16,1.34,1.55,1.85,.55];let asks=0;
+$('#bigger').addEventListener('click',()=>{asks=(asks+1)%NOTES.length;
+ $('#grow').style.setProperty('--s',SCALE[asks]);
+ const bub=$('#bubble');bub.textContent=NOTES[asks];bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop');
+ $('#bigger').textContent=['Make the logo bigger','Bigger','Even bigger','More','Bigger!!','Ctrl + Z, please'][asks];
+ if(asks===4){const bd=$('#board');bd.classList.remove('shake');void bd.offsetWidth;bd.classList.add('shake')}});
+</script>
+</body>
+</html>
